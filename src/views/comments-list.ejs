@@ -1,0 +1,36 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<% const fmt = (d) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); %>
+<main class="container">
+    <h1><%= title %> (<%= comments.length %>)</h1>
+
+    <% if (comments.length === 0) { %>
+        <p class="form-hint">No comments yet.</p>
+    <% } else { %>
+        <div class="table-scroll">
+            <table class="results-table">
+                <thead>
+                    <tr><th>Comment</th><th>Author</th><th>Race</th><th>Posted</th><th></th></tr>
+                </thead>
+                <tbody>
+                    <% comments.forEach((c) => { %>
+                        <tr>
+                            <td><%= c.body %></td>
+                            <td><%= c.author %></td>
+                            <td><a href="/seasons/<%= c.season %>/races/<%= c.round %>#comments"><%= c.season %> <%= c.race_name %></a></td>
+                            <td><%= fmt(c.created_at) %></td>
+                            <td>
+                                <form action="/comments/<%= c.id %>/delete" method="post"
+                                      onsubmit="return confirm('Delete this comment?');">
+                                    <input type="hidden" name="from" value="list">
+                                    <button type="submit" class="btn btn-red btn-sm">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+</main>
+<%- include('partials/footer') %>

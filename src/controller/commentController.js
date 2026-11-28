@@ -1,5 +1,5 @@
 import { validationResult } from 'express-validator';
-import { getCommentById, createComment, updateComment, deleteComment } from '../models/comments.js';
+import { getCommentById, createComment, updateComment, deleteComment, getAllComments } from '../models/comments.js';
 import { findRace, renderRace } from './seasonController.js';
 import { notFound } from '../middleware/errors.js';
 import { parseId } from '../utils/helpers.js';
@@ -99,6 +99,11 @@ export async function handleDeleteComment(req, res, next) {
     }
 
     await deleteComment(comment.id);
-    res.redirect(raceUrl(comment));
-    
+    const backToList = req.body.from === 'list';
+    res.redirect(backToList ? '/comments' : raceUrl(comment));
+}
+
+export async function showAllComments(req, res) {
+    const comments = await getAllComments();
+    res.render('comments-list', { title: 'All Comments', comments });
 }

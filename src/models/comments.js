@@ -48,3 +48,16 @@ export async function deleteComment(id) {
     const { rowCount } = await pool.query('DELETE FROM comments WHERE id = $1', [id]);
     return rowCount > 0;
 }
+
+export async function getAllComments() {
+    const sql = `
+    SELECT c.id, c.body, c.created_at, c.updated_at,
+        u.name AS author, r.name AS race_name, r.season, r.round
+    FROM comments c
+    JOIN users u ON u.id = c.user_id
+    JOIN races r ON r.id = c.race_id
+    ORDER BY c.created_at DESC`;
+
+    const { rows } = await pool.query(sql);
+    return rows;
+}
