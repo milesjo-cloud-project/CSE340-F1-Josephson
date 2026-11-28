@@ -98,3 +98,36 @@ export async function createDriver(season, { name, slug, code, teamId }) {
         client.release();
     }
 }
+
+export async function getAdminDriver(id, season) {
+    const { rows } = await pool.query(`
+        SELECT d.id, d.name, d.slug, d.code, se.team_id AS "teamId" ${fromEntries}
+        WHERE se.season = $1 AND d.id = $2`, [season, id]);
+    return rows[0];
+}
+
+export async function updateDriver(id, season, { name, slug, code, teamId }) {
+    const client = await pool.connect();
+    try {
+        await client.query('BEGIN');
+
+        await client.query(
+            'UPDATE drivers SET name = $2, slug = $3, code = $4 WHERE id = $1',
+            [id, name, slug, code]);
+        await client.query(
+            'UPDATE season_entries SET team_id = $3 WHERE driver_id = $1 AND season = $2',
+            [id, season, teamId]);
+
+        await client.query('COMMIT');
+    } catch (err) {
+        await client.query('ROLLBACK');
+        throw err;
+    } finally {
+        client.release();
+    }
+}
+
+export async function deleteDriver(id) {
+    const { rowCount } = await pool.query('DELETE FROM drivers WHERE id = $1', [id]);
+    return rowCount > 0;
+}
