@@ -10,7 +10,7 @@
                 </ul>
             </nav>
             <div class="header-actions">
-                <a href="#ask" class="btn btn-red btn-sm">Ask a question</a>
+                <a href="/questions/new" class="btn btn-red btn-sm">Ask a question</a>
                 <% if (user) { %>
                     <span class="header-user"><%= user.name %></span>
                     <form action="/logout" method="post">

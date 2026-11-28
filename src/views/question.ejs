@@ -1,0 +1,27 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<% const fmt = (d) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); %>
+<% const label = (s) => s.replace('_', ' '); %>
+<main class="container">
+    <h1><%= question.subject %></h1>
+    <p class="comment-meta">
+        Asked by <strong><%= question.asker %></strong> · <%= fmt(question.created_at) %>
+        · Status: <strong><%= label(question.status) %></strong>
+    </p>
+    <p class="comment-body"><%= question.body %></p>
+
+    <h2 class="section-title">History</h2>
+    <ol class="question-history">
+        <% question.history.forEach((h) => { %>
+            <li>
+                <strong><%= label(h.status) %></strong>
+                · <%= fmt(h.changed_at) %>
+                · <%= h.changed_by_name || 'Deleted user' %>
+                <% if (h.note) { %>
+                    <p class="comment-body"><%= h.note %></p>
+                <% } %>
+            </li>
+        <% }) %>
+    </ol>
+</main>
+<%- include('partials/footer') %>

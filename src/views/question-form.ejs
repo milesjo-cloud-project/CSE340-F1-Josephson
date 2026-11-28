@@ -1,0 +1,25 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main class="container">
+    <h1><%= title %></h1>
+    <p class="form-hint">Our editors read every question. You'll see status updates on your question's page.</p>
+
+    <% if (errors.length > 0) { %>
+        <ul class="form-errors">
+            <% errors.forEach((error) => { %>
+                <li><%= error %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+    <form action="/questions" method="post" class="auth-form">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" required maxlength="200" value="<%= subject %>">
+
+        <label for="body">Your question</label>
+        <textarea id="body" name="body" rows="6" required maxlength="2000"><%= body %></textarea>
+
+        <button type="submit" class="btn btn-red">Submit question</button>
+    </form>
+</main>
+<%- include('partials/footer') %>

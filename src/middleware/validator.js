@@ -42,3 +42,14 @@ export const commentRules = [
     .isLength({max: 1000 }).withMessage('Comment must be 1,000 characters or less.'),
 
 ];
+
+export const questionRules = [
+    body('subject')
+    .trim()
+    .notEmpty().withMessage('Subject is required.')
+    .isLength({ max: 200 }).withMessage('Subject must be 200 characters or less.'),
+    body('body')
+    .trim()
+    .notEmpty().withMessage('Question is required.')
+    .isLength({ max: 2000 }).withMessage('Question must be 2,000 characters or less.'),
+];
