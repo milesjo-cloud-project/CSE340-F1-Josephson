@@ -1,0 +1,57 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<% const fmt = (d) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); %>
+<% const tiles = [
+    { label: 'Open questions', value: stats.open_questions },
+    { label: 'Comments this week', value: stats.comments_this_week },
+    { label: 'Articles', value: stats.articles },
+]; %>
+<main class="container">
+    <h1><%= title %></h1>
+
+    <div class="stat-grid">
+        <% tiles.forEach((t) => { %>
+            <div class="stat-tile">
+                <span class="stat-label"><%= t.label %></span>
+                <span class="stat-value"><%= t.value %></span>
+            </div>
+        <% }) %>
+    </div>
+
+    <h2 class="section-title">Waiting for review</h2>
+    <% if (waiting.length === 0) { %>
+        <p class="form-hint">No new questions. 🎉</p>
+    <% } else { %>
+        <ul>
+            <% waiting.forEach((q) => { %>
+                <li><a href="/questions/<%= q.id %>"><%= q.subject %></a>, from <%= q.asker %>, <%= fmt(q.created_at) %></li>
+            <% }) %>
+        </ul>
+        <p><a href="/questions">See the full queue</a></p>
+    <% } %>
+
+    <h2 class="section-title">Recent comments</h2>
+    <% if (recentComments.length === 0) { %>
+        <p class="form-hint">No comments yet.</p>
+    <% } else { %>
+        <ul>
+            <% recentComments.forEach((c) => { %>
+                <li>
+                    <strong><%= c.author %></strong> on
+                    <a href="/seasons/<%= c.season %>/races/<%= c.round %>#comments"><%= c.season %> <%= c.race_name %></a>:
+                    <%= c.body.length > 80 ? c.body.slice(0, 80) + '…' : c.body %>
+                </li>
+            <% }) %>
+        </ul>
+        <p><a href="/comments">Moderate all comments</a></p>
+    <% } %>
+
+    <h2 class="section-title">Manage</h2>
+    <ul>
+        <li><a href="/news/new">Write an article</a></li>
+        <li><a href="/news">News</a>: edit and delete articles</li>
+        <li><a href="/questions">Questions queue</a>: review and answer fan questions</li>
+        <li><a href="/comments">Comments</a>: read and delete any fan comment</li>
+    </ul>
+</main>
+<%- include('partials/footer') %>

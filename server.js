@@ -14,6 +14,7 @@ import commentsRouter from './src/routes/comments.js';
 import questionsRouter from './src/routes/questions.js';
 import accountRouter from './src/routes/account.js';
 import adminRouter from './src/routes/admin.js';
+import editorRouter from './src/routes/editor.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -55,6 +56,7 @@ app.use('/comments', commentsRouter);
 app.use('/questions', questionsRouter);
 app.use('/account', accountRouter);
 app.use('/admin', adminRouter);
+app.use('/editor', editorRouter);
 
 app.use('/', authRouter);
 

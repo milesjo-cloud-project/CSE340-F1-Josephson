@@ -15,6 +15,9 @@
                     <a href="/account/questions" class="btn btn-secondary btn-sm">My questions</a>
                     <% if (isStaff) { %>
                         <a href="/questions" class="btn btn-secondary btn-sm">Queue</a>
+                        <% if (user.role === 'editor') { %>
+                            <a href="/editor" class="btn btn-secondary btn-sm">Editor</a>
+                        <% } %>
                         <% if (user.role === 'admin') { %>
                             <a href="/admin" class="btn btn-secondary btn-sm">Admin</a>
                         <% } %>
