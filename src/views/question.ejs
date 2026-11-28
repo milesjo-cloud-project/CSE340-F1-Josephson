@@ -23,5 +23,35 @@
             </li>
         <% }) %>
     </ol>
+        <% if (isStaff) { %>
+        <h2 class="section-title">Update status</h2>
+
+        <% if (errors.length > 0) { %>
+            <ul class="form-errors">
+                <% errors.forEach((error) => { %>
+                    <li><%= error %></li>
+                <% }) %>
+            </ul>
+        <% } %>
+
+        <% if (nextStatuses.length === 0) { %>
+            <p class="form-hint">This question is closed.</p>
+        <% } else { %>
+            <form action="/questions/<%= question.id %>/status" method="post" class="auth-form">
+                <label for="status">New status</label>
+                <select id="status" name="status" required>
+                    <% nextStatuses.forEach((s) => { %>
+                        <option value="<%= s %>"><%= label(s) %></option>
+                    <% }) %>
+                </select>
+
+                <label for="note">Note or answer (required when answering)</label>
+                <textarea id="note" name="note" rows="5" maxlength="2000"><%= note %></textarea>
+
+                <button type="submit" class="btn btn-red">Update</button>
+            </form>
+        <% } %>
+    <% } %>
+
 </main>
 <%- include('partials/footer') %>

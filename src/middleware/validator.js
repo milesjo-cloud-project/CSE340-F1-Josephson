@@ -53,3 +53,14 @@ export const questionRules = [
     .notEmpty().withMessage('Question is required.')
     .isLength({ max: 2000 }).withMessage('Question must be 2,000 characters or less.'),
 ];
+
+export const statusRules = [
+    body('status')
+        .isIn(['submitted', 'in_review', 'answered', 'closed',]).withMessage('Choose a valid status.'),
+    body('note')
+    .trim()
+        .isLength({ max: 2000 }).withMessage('Note must be 2,000 characters or less.'),
+    body('note')
+        .if(body('status').equals('answered'))
+        .notEmpty().withMessage('Write the answer before marking the question answered.'),
+];

@@ -1,0 +1,30 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<% const fmt = (d) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); %>
+<% const label = (s) => s.replace('_', ' '); %>
+<main class="container">
+    <h1><%= title %></h1>
+
+    <% if (questions.length === 0) { %>
+        <p class="form-hint">No questions yet.</p>
+    <% } else { %>
+        <div class="table-scroll">
+            <table class="results-table">
+                <thead>
+                    <tr><th>Subject</th><th>Asked by</th><th>Status</th><th>Asked</th></tr>
+                </thead>
+                <tbody>
+                    <% questions.forEach((q) => { %>
+                        <tr>
+                            <td><a href="/questions/<%= q.id %>"><%= q.subject %></a></td>
+                            <td><%= q.asker %></td>
+                            <td><%= label(q.status) %></td>
+                            <td><%= fmt(q.created_at) %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+</main>
+<%- include('partials/footer') %>

@@ -13,6 +13,9 @@
                 <a href="/questions/new" class="btn btn-red btn-sm">Ask a question</a>
                 <% if (user) { %>
                     <a href="/account/questions" class="btn btn-secondary btn-sm">My questions</a>
+                    <% if (isStaff) { %>
+                        <a href="/questions" class="btn btn-secondary btn-sm">Queue</a>
+                    <% } %>
                     <span class="header-user"><%= user.name %></span>
                     <form action="/logout" method="post">
                         <button type="submit" class="btn btn-secondary btn-sm">Log Out</button>

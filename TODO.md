@@ -24,19 +24,12 @@ Already done: Stack (Express, EJS, ESM), 1 (PostgreSQL), 2 (sessions, bcrypt, 3 
 - **Workflow:** "Ask a question" fan questions: `submitted → in review → answered → closed`, with a history of every status change
 - **Output escaping:** all user text is printed with `<%= %>` (no `.escape()` on input, to avoid double-escaping)
 
-## Phase 5: Fan comments on races (~3-4 hrs)
-- [x] `src/models/comments.js`: list by race, create, update, delete
-- [x] Comment list and form on the race results page (form only when logged in)
-- [x] Fans can edit/delete **their own** comments (check `comment.user_id === req.session.user.id` on the server, not just by hiding buttons)
-- [x] Editors/admins can delete any comment (moderation)
-- [x] Validation: no empty comments, max length
-
 ## Phase 6: Fan questions workflow (~4-6 hrs)
-- [ ] `src/models/questions.js`: create, list by user, list all, get by id with history, update status (insert a `question_history` row each time)
-- [ ] "Ask a question" button goes to a form (logged-in fans)
-- [ ] `/account/questions`: fan sees their questions, current status, and full history
-- [ ] Editor/admin: change status, add a note or answer
-- [ ] Only allow valid status changes (e.g. can't go from `closed` back to `submitted`)
+- [x] `src/models/questions.js`: create, list by user, list all, get by id with history, update status (insert a `question_history` row each time)
+- [x] "Ask a question" button goes to a form (logged-in fans)
+- [x] `/account/questions`: fan sees their questions, current status, and full history
+- [x] Editor/admin: change status, add a note or answer
+- [x] Only allow valid status changes (e.g. can't go from `closed` back to `submitted`)
 
 ## Phase 7: Dashboards (~4-6 hrs)
 - [ ] `/admin` (admin only): list users, change a user's role, delete a user
@@ -62,9 +55,3 @@ Render Web Service + Postgres are already connected (every push to `main` redepl
 - [ ] CASCADE vs SET NULL: CASCADE when the child is meaningless without its parent (results, comments, questions, history → their race/user/question); SET NULL when it should survive (`articles.author_id`, `question_history.changed_by`, `races.circuit_id`, `team_id`)
 - [ ] Known limitations (e.g. drivers who switched teams mid-season show a combined team like `Red Bull / Racing Bulls`; race status comes from the CSV, so it can be out of date; editing an article's title changes its slug, so old links to it return 404)
 - [ ] Submit the GitHub URL and the live Render URL
-
-## Small leftovers (anytime, optional)
-- [ ] Open the tables in pgAdmin to see the data there too
-- [ ] A shared layout in `src/views/layouts/` (partials already cover the requirement)
-- [ ] Nav links: keep `/teams` and `/races` on the season you're currently viewing
-- [ ] Stretch: link each team card on `season-teams.ejs` to `/seasons/<season>/drivers?team=<name>`
