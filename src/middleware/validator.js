@@ -64,3 +64,8 @@ export const statusRules = [
         .if(body('status').equals('answered'))
         .notEmpty().withMessage('Write the answer before marking the question answered.'),
 ];
+
+export const roleRules = [
+    body('role')
+        .isIn(['admin', 'editor', 'fan']).withMessage('Choose a valid role.'),
+];

@@ -31,3 +31,24 @@ export async function getUserById(id) {
     return rows[0];
     
 }
+
+export async function getAllUsers() {
+    const sql = `
+    SELECT id, name, email, role, created_at
+    FROM users 
+    ORDER BY created_at`;
+
+    const { rows } = await pool.query(sql);
+    return rows;
+}
+
+export async function updateUserRole(id, role) {
+    const { rowCount } = await pool.query(
+        'UPDATE users SET role = $2 WHERE id = $1', [id, role]);
+    return rowCount > 0;
+}
+
+export async function deleteUser(id) {
+    const { rowCount } = await pool.query('DELETE FROM users WHERE id = $1', [id]);
+    return rowCount > 0;
+}
