@@ -1,0 +1,29 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<% const tiles = [
+    { label: 'Users', value: stats.users },
+    { label: 'Fans', value: stats.fans },
+    { label: 'Open questions', value: stats.open_questions },
+    { label: 'Comments this week', value: stats.comments_this_week },
+    { label: 'Articles', value: stats.articles },
+]; %>
+<main class="container">
+    <h1><%= title %></h1>
+
+    <div class="stat-grid">
+        <% tiles.forEach((t) => { %>
+            <div class="stat-tile">
+                <span class="stat-label"><%= t.label %></span>
+                <span class="stat-value"><%= t.value %></span>
+            </div>
+        <% }) %>
+    </div>
+
+    <h2 class="section-title">Manage</h2>
+    <ul>
+        <li><a href="/admin/users">Users</a>: change roles, delete accounts</li>
+        <li><a href="/questions">Questions queue</a>: review and answer fan questions</li>
+        <li><a href="/news">News</a>: write, edit and delete articles</li>
+    </ul>
+</main>
+<%- include('partials/footer') %>

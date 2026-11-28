@@ -2,6 +2,7 @@ import { validationResult } from 'express-validator';
 import { getAllUsers, getUserById, updateUserRole, deleteUser } from '../models/users.js';
 import { notFound } from '../middleware/errors.js';
 import { parseId } from '../utils/helpers.js';
+import { getSiteStats } from '../models/stats.js';
 
 function badRequest(message) {
     const err = new Error(message);
@@ -39,4 +40,9 @@ export async function handleDeleteUser(req, res) {
     const target = await findOtherUser(req);
     await deleteUser(target.id);
     res.redirect('/admin/users');
+}
+
+export async function showDashboard(req, res) {
+    const stats = await getSiteStats();
+    res.render('admin-dashboard', { title: 'Admin Dashboard', stats });
 }
