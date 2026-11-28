@@ -4,7 +4,7 @@
 
   <section class="driver-hero dark">
     <div class="container">
-      <p class="driver-pos">P<%= stats.position %> . <%= season %> season </p>
+      <p class="driver-pos"><%= stats.position ? 'P' + stats.position : '–' %> . <%= season %> season </p>
       <h1 class="hero-title"><%= stats.name %></h1>
       <p class="driver-team"><%= stats.team %></p>
 
@@ -22,7 +22,7 @@
     <div class="stat-grid">
       <div class="stat-tile">
       <span class="stat-label">Position</span>
-      <span class="stat-value">P<%= stats.position %></span>
+      <span class="stat-value"><%= stats.position ? 'P' + stats.position : '–' %></span>
     </div>
     <div class="stat-tile">
       <span class="stat-label">Points</span>

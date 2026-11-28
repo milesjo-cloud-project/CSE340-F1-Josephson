@@ -62,4 +62,39 @@ export async function getDriverSeasons(slug) {
     return rows.map((r) => r.season); 
 }
 
+export async function getTeams() {
+    const { rows } = await pool.query('SELECT id, name FROM teams ORDER BY name');
+    return rows;
+}
 
+export async function getAdminDrivers(season) {
+    const { rows } = await pool.query(`
+        SELECT d.id, d.name, d.slug, d.code, t.name AS team ${fromEntries}
+        WHERE se.season = $1
+        ORDER BY d.name`, [season]);
+    return rows;
+}
+
+export async function createDriver(season, { name, slug, code, teamId }) {
+    const client = await pool.connect();
+    try {
+        await client.query('BEGIN');
+
+        const { rows } = await client.query(
+            'INSERT INTO drivers (name, slug, code) VALUES ($1, $2, $3) RETURNING id',
+            [name, slug, code]);
+        const driverId = rows[0].id;
+
+        await client.query(
+            'INSERT INTO season_entries (season, driver_id, team_id) VALUES ($1, $2, $3)',
+            [season, driverId, teamId]);
+
+        await client.query('COMMIT');
+        return driverId;
+    } catch (err) {
+        await client.query('ROLLBACK');
+        throw err;
+    } finally {
+        client.release();
+    }
+}

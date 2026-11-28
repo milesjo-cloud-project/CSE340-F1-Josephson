@@ -19,7 +19,7 @@
   <div class="driver-grid">
   <% drivers.forEach(driver => { %>
   <a class="driver-card" href="/seasons/<%= season %>/drivers/<%= driver.slug %>">
-  <span class="driver-pos">P<%= driver.position %></span>
+  <span class="driver-pos"><%= driver.position ? 'P' + driver.position : '–' %></span>
   <h2 class="driver-name"><%= driver.name %></h2>
   <p class="driver-team"><%= driver.team %></p>
   <p class="driver-points"><%= driver.points %> pts</p>

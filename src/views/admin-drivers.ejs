@@ -1,0 +1,24 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main class="container">
+    <h1><%= title %></h1>
+    <p><a href="/admin/drivers/new" class="btn btn-red btn-sm">Add driver</a></p>
+
+    <div class="table-scroll">
+        <table class="results-table">
+            <thead>
+                <tr><th>Name</th><th>Code</th><th>Team</th></tr>
+            </thead>
+            <tbody>
+                <% drivers.forEach((d) => { %>
+                    <tr>
+                        <td><a href="/seasons/<%= season %>/drivers/<%= d.slug %>"><%= d.name %></a></td>
+                        <td><%= d.code || '–' %></td>
+                        <td><%= d.team || '–' %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</main>
+<%- include('partials/footer') %>

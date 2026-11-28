@@ -69,3 +69,18 @@ export const roleRules = [
     body('role')
         .isIn(['admin', 'editor', 'fan']).withMessage('Choose a valid role.'),
 ];
+
+export const driverRules = [
+    body('name')
+        .trim()
+        .notEmpty().withMessage('Name is required.')
+        .isLength({ max: 100 }).withMessage('Name must be 100 characters or less.'),
+    body('code')
+        .optional({ values: 'falsy' })
+        .trim()
+        .toUpperCase()
+        .matches(/^[A-Z]{3}$/).withMessage('Code must be 3 letters, like VER.'),
+    body('teamId')
+        .isInt({ min: 1 }).withMessage('Choose a team.')
+        .toInt(),
+];

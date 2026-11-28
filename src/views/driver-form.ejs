@@ -1,0 +1,36 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main class="container">
+    <h1><%= title %></h1>
+
+    <% if (errors.length > 0) { %>
+        <ul class="form-errors">
+            <% errors.forEach((error) => { %>
+                <li><%= error %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+    <form action="<%= action %>" method="post" class="auth-form">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" value="<%= values.name || '' %>"
+            required maxlength="100">
+
+        <label for="code">Code (optional)</label>
+        <input type="text" id="code" name="code" value="<%= values.code || '' %>"
+            maxlength="3" placeholder="VER">
+
+        <label for="teamId">Team</label>
+        <select id="teamId" name="teamId" required>
+            <option value="">Choose a team</option>
+            <% teams.forEach((t) => { %>
+                <option value="<%= t.id %>" <%= String(t.id) === String(values.teamId) ? 'selected' : '' %>><%= t.name %></option>
+            <% }) %>
+        </select>
+
+        <button type="submit" class="btn btn-red"><%= button %></button>
+    </form>
+
+    <p><a href="/admin/drivers">Cancel</a></p>
+</main>
+<%- include('partials/footer') %>
