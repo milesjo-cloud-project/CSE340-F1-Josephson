@@ -1,0 +1,31 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<% const fmt = (d) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); %>
+<% const label = (s) => s.replace('_', ' '); %>
+<main class="container">
+    <h1><%= title %></h1>
+    <p><a href="/questions/new" class="btn btn-red btn-sm">Ask a new question</a></p>
+
+    <% if (questions.length === 0) { %>
+        <p class="form-hint">You haven't asked any questions yet.</p>
+    <% } else { %>
+        <div class="table-scroll">
+            <table class="results-table">
+                <thead>
+                    <tr><th>Subject</th><th>Status</th><th>Asked</th><th>Last update</th></tr>
+                </thead>
+                <tbody>
+                    <% questions.forEach((q) => { %>
+                        <tr>
+                            <td><a href="/questions/<%= q.id %>"><%= q.subject %></a></td>
+                            <td><%= label(q.status) %></td>
+                            <td><%= fmt(q.created_at) %></td>
+                            <td><%= fmt(q.updated_at) %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+</main>
+<%- include('partials/footer') %>

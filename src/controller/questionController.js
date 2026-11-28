@@ -1,5 +1,5 @@
 import { validationResult } from 'express-validator';
-import { createQuestion, getQuestionById } from '../models/questions.js';
+import { createQuestion, getQuestionById, getQuestionsByUser } from '../models/questions.js';
 import { notFound } from '../middleware/errors.js';
 import { parseId } from '../utils/helpers.js';
 
@@ -39,4 +39,9 @@ export async function showQuestion(req, res, next) {
     }
 
     res.render('question', {title: question.subject, question });
+}
+
+export async function showMyQuestions(req, res) {
+    const questions = await getQuestionsByUser(req.session.user.id);
+    res.render('account-questions', { title: 'My Questions', questions });    
 }

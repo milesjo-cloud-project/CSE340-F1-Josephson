@@ -12,6 +12,7 @@ import authRouter from './src/routes/auth.js';
 import { notFoundHandler, errorHandler } from './src/middleware/errors.js';
 import commentsRouter from './src/routes/comments.js';
 import questionsRouter from './src/routes/questions.js';
+import accountRouter from './src/routes/account.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -51,6 +52,7 @@ app.use('/seasons', seasonsRouter);
 app.use('/news', newsRouter);
 app.use('/comments', commentsRouter);
 app.use('/questions', questionsRouter);
+app.use('/account', accountRouter);
 
 app.use('/', authRouter);
 

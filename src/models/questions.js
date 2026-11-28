@@ -42,10 +42,13 @@ export async function createQuestion(userId, subject, body) {
 
 export async function getQuestionsByUser(userId) {
     const sql = `
-    SELECT id, subject, status, created_at
-    FROM questions
-    WHERE user_id = $1
-    ORDER BY created_at DESC`;
+    SELECT q.id, q.subject, q.status, q.created_at,
+        MAX(h.changed_at) AS updated_at
+    FROM questions q
+    JOIN question_history h ON h.question_id = q.id
+    WHERE q.user_id = $1
+    GROUP BY q.id
+    ORDER BY updated_at DESC`;
     
     const { rows } = await pool.query(sql, [userId]);
     return rows;
