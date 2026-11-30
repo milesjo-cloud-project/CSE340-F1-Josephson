@@ -61,6 +61,7 @@
                     <% } %>
                     <form action="/comments/<%= c.id %>/delete" method="post"
                         onsubmit="return confirm('Delete this comment?');">
+                        <%- include('partials/csrf') %>
                         <button type="submit" class="btn btn-red btn-sm">Delete</button>
                     </form>
                 </div>
@@ -76,6 +77,7 @@
         </ul>
         <% } %>
         <form action="/seasons/<%= season %>/races/<%= race.round %>/comments" method="post" class="auth-form comment-form">
+            <%- include('partials/csrf') %>
             <label for="body">Add a comment</label>
             <textarea id="body" name="body" rows="4" required maxlength="1000"><%= commentBody %></textarea>
             <button type="submit" class="btn btn-red">Post comment</button>

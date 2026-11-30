@@ -24,6 +24,7 @@
                     <% } %>
                     <span class="header-user"><%= user.name %></span>
                     <form action="/logout" method="post">
+                        <%- include('csrf') %>
                         <button type="submit" class="btn btn-secondary btn-sm">Log Out</button>
                     </form>
                 <% } else { %>

@@ -38,6 +38,7 @@
             <p class="form-hint">This question is closed.</p>
         <% } else { %>
             <form action="/questions/<%= question.id %>/status" method="post" class="auth-form">
+                <%- include('partials/csrf') %>
                 <label for="status">New status</label>
                 <select id="status" name="status" required>
                     <% nextStatuses.forEach((s) => { %>

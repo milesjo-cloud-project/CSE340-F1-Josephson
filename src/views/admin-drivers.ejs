@@ -19,6 +19,7 @@
                             <a href="/admin/drivers/<%= d.id %>/edit" class="btn btn-secondary btn-sm">Edit</a>
                             <form action="/admin/drivers/<%= d.id %>/delete" method="post"
                                   onsubmit="return confirm('Delete this driver and all their results from every season?');">
+                                <%- include('partials/csrf') %>
                                 <button type="submit" class="btn btn-red btn-sm">Delete</button>
                             </form>
                         </td>

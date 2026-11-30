@@ -12,6 +12,7 @@
     <% } %>
 
     <form action="/comments/<%= comment.id %>/edit" method="post" class="auth-form comment-form">
+        <%- include('partials/csrf') %>
         <label for="body">Comment</label>
         <textarea id="body" name="body" rows="6" required maxlength="1000"><%= body %></textarea>
         <button type="submit" class="btn btn-red">Save</button>

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
+import { csrfSync } from 'csrf-sync';
 import pool from './src/models/db.js';
 import indexRouter from './src/routes/index.js';
 import seasonsRouter from './src/routes/seasons.js';
@@ -41,6 +42,17 @@ app.use(session({
         maxAge: 1000 * 60 * 60 * 2
     }
 }));
+
+// CSRF protection: every POST form must send the session's token as a hidden _csrf field.
+const { generateToken, csrfSynchronisedProtection } = csrfSync({
+    getTokenFromRequest: (req) => req.body._csrf,
+});
+
+app.use((req, res, next) => {
+    res.locals.csrfToken = generateToken(req);
+    next();
+});
+app.use(csrfSynchronisedProtection);
 
 app.use((req, res, next) => {
     const user = req.session.user || null;

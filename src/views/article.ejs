@@ -20,6 +20,7 @@
                     <a href="/news/<%= article.id %>/edit" class="btn btn-secondary btn-sm">Edit</a>
                     <form action="/news/<%= article.id %>/delete" method="post"
                         onsubmit="return confirm('Delete this article? This cannot be undone.');">
+                        <%- include('partials/csrf') %>
                         <button type="submit" class="btn btn-red btn-sm">Delete</button>
                     </form>
                 </div>
