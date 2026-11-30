@@ -72,12 +72,21 @@ body {
 .btn-primary:hover,
 .btn-red:hover { background: var(--dark-red); }
 
+/* On light pages: light gray button with dark text */
 .btn-secondary {
     background: var(--card-muted);
-    color: #fff;
-    border-color: #3a3a40;
+    color: var(--text);
+    border-color: var(--line);
 }
-.btn-secondary:hover { border-color: #66666e; }
+.btn-secondary:hover { border-color: #9a9a9f; }
+
+/* On dark sections (header, hero): outlined button with light text */
+.dark .btn-secondary {
+    background: transparent;
+    color: var(--text-on-dark);
+    border-color: #55555c;
+}
+.dark .btn-secondary:hover { border-color: var(--text-on-dark); }
 
 .btn-link {
     padding: 0;
