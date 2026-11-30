@@ -527,3 +527,18 @@ body {
 
 .comment-actions { display: flex; gap: 10px; margin-top: 12px; }
 .comment-actions form { margin: 0; }
+.site-footer {
+    margin-top: 64px;
+    padding: 24px 0;
+    font-size: 0.85rem;
+    color: var(--muted-on-dark);
+}
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.footer-nav { display: flex; gap: 20px; }
+.footer-nav a:hover { color: var(--text-on-dark); }
