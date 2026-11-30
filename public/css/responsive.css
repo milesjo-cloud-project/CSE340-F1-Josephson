@@ -1,0 +1,11 @@
+/* =========================================
+   Responsive: loaded last so it can override the rules above
+   ========================================= */
+@media (max-width: 800px) {
+  :root { --gutter: 16px; }
+
+  .main-nav { display: none; }
+  .hero { padding: 56px 0; }
+  .cta-inner { flex-direction: column; align-items: flex-start; }
+}
+
