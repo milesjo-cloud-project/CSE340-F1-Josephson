@@ -11,7 +11,7 @@ Already done: Stack (Express, EJS, ESM), 1 (PostgreSQL), 2 (sessions, bcrypt, 3 
 | # | Requirement | Status |
 |---|---|---|
 | 10 | Deployed on Render with Postgres | ✅ Phase 8 (live, all three roles tested) |
-| Docs | README.md with ERD, roles, test accounts | 🟡 Phase 9 (written; pgAdmin ERD image still to add) |
+| Docs | README.md with ERD, roles, test accounts | ✅ Phase 9 |
 
 ## The plan for the F1 site
 - **Roles:** `admin` (full control), `editor` (writes articles, answers fan questions, moderates comments), `fan` (standard user)
@@ -30,7 +30,7 @@ Render Web Service + Postgres are already connected (every push to `main` redepl
 
 ## Phase 9: README.md and submission
 - [x] Project description: what the site does and who it's for
-- [ ] ERD image exported from pgAdmin to `docs/erd.png`, then uncomment the image line in README.md (a Mermaid diagram is already there)
+- [x] ERD image exported from pgAdmin (`docs/erd.png`, shown in README.md)
 - [x] User roles and what each can do
 - [x] Test account emails: `admin@f1fans.test`, `editor@f1fans.test`, `fan@f1fans.test` (do NOT put the password in the README; all use `P@$$w0rd!`)
 - [x] CASCADE vs SET NULL: CASCADE when the child is meaningless without its parent (results, comments, questions, history → their race/user/question); SET NULL when it should survive (`articles.author_id`, `question_history.changed_by`, `races.circuit_id`, `team_id`)

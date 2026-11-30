@@ -76,8 +76,7 @@ If someone opens a page their role doesn't allow, the site sends them to the log
 
 ### ERD
 
-<!-- TODO: export the ERD from pgAdmin to docs/erd.png, then uncomment the next line -->
-<!-- ![ERD exported from pgAdmin](docs/erd.png) -->
+![ERD exported from pgAdmin](docs/erd.png)
 
 Relationships between the tables in [`db/schema.sql`](db/schema.sql) (GitHub draws this diagram automatically):
 
