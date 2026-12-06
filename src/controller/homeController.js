@@ -2,6 +2,7 @@ import { getSeasons } from '../models/drivers.js';
 import { getRacesBySeason } from '../models/races.js';
 import { getArticles } from '../models/articles.js';
 import { summarize } from '../utils/helpers.js';
+import { randomCar } from '../utils/f1Images.js';
 
 export async function showHome(req, res) {
     const news = (await getArticles(3)).map((a) => ({
@@ -21,7 +22,12 @@ export async function showHome(req, res) {
         url: `/seasons/${season}/races/${r.round}`,
     }));
 
-    res.render('home', { title: 'Guide to F1 for Beginners', news, races });
+    res.render('home', {
+        title: 'Guide to F1 for Beginners',
+        news,
+        races,
+        featured: randomCar(),   // a different car on each visit
+    });
 }
 
 export function latestSeasonRedirect(page) {

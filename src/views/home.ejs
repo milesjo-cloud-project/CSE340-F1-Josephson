@@ -8,6 +8,14 @@
                 <a href="/drivers" class="btn btn-primary">Explore Drivers</a>
                 <a href="/teams" class="btn btn-secondary">Explore Teams</a>
                 <a href="/races" class="btn btn-secondary">Explore Races</a>
+
+                <figure class="hero-car">
+                    <img src="<%= featured.car %>" alt="The 2026 <%= featured.team %> car" width="896" height="448">
+                    <figcaption>
+                        <img class="team-logo" src="<%= featured.logo %>" alt="" width="32" height="32">
+                        <%= featured.team %>
+                    </figcaption>
+                </figure>
             </div>
 
         </section>

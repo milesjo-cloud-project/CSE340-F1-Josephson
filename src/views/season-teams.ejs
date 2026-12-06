@@ -6,7 +6,11 @@
         <div class="driver-grid">
             <% teams.forEach((t, i) => { %>
             <div class="driver-card">
-                <span class="driver-pos">P<%= i + 1 %></span>
+                <div class="driver-card-top">
+                    <span class="driver-pos">P<%= i + 1 %></span>
+                    <% if (t.logo) { %><img class="team-logo" src="<%= t.logo %>" alt="<%= t.name %> logo" width="32" height="32" loading="lazy"><% } %>
+                </div>
+                <% if (t.car) { %><img class="team-car" src="<%= t.car %>" alt="The <%= season %> <%= t.name %> car" width="896" height="448" loading="lazy"><% } %>
                 <h2 class="driver-name"><%= t.name %></h2>
                 <p class="driver-points"><%= t.points %> pts</p>
 

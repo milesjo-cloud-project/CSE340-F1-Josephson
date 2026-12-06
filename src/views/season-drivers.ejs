@@ -19,7 +19,11 @@
   <div class="driver-grid">
   <% drivers.forEach(driver => { %>
   <a class="driver-card" href="/seasons/<%= season %>/drivers/<%= driver.slug %>">
-  <span class="driver-pos"><%= driver.position ? 'P' + driver.position : '–' %></span>
+  <div class="driver-card-top">
+    <span class="driver-pos"><%= driver.position ? 'P' + driver.position : '–' %></span>
+    <% if (driver.logo) { %><img class="team-logo" src="<%= driver.logo %>" alt="<%= driver.team %> logo" width="32" height="32" loading="lazy"><% } %>
+  </div>
+  <img class="driver-photo" src="<%= driver.photo %>" alt="<%= driver.name %>" width="440" height="440" loading="lazy">
   <h2 class="driver-name"><%= driver.name %></h2>
   <p class="driver-team"><%= driver.team %></p>
   <p class="driver-points"><%= driver.points %> pts</p>

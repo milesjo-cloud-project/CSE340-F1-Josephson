@@ -3,10 +3,15 @@
 <main>
 
   <section class="driver-hero dark">
-    <div class="container">
+    <div class="container driver-hero-inner">
+    <img class="driver-hero-photo" src="<%= stats.photo %>" alt="<%= stats.name %>" width="440" height="440">
+    <div>
       <p class="driver-pos"><%= stats.position ? 'P' + stats.position : '–' %> . <%= season %> season </p>
       <h1 class="hero-title"><%= stats.name %></h1>
-      <p class="driver-team"><%= stats.team %></p>
+      <p class="driver-team">
+        <% if (stats.logo) { %><img class="team-logo" src="<%= stats.logo %>" alt="" width="32" height="32"><% } %>
+        <%= stats.team %>
+      </p>
 
       <nav class="season-pills" aria-label="Seasons">
       <% seasons.forEach(year => { %>
@@ -14,6 +19,7 @@
         class="pill <%= year === season ? 'active' : '' %>"><%= year %></a>
         <% }); %>
       </nav>
+    </div>
     </div>
   </section>
 <div class="container">

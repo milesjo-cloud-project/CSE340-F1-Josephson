@@ -3,6 +3,16 @@ import { getDriverResults, getRaceResults } from '../models/results.js';
 import { getRacesBySeason } from '../models/races.js';
 import { notFound } from '../middleware/errors.js';
 import { getCommentsByRace } from '../models/comments.js';
+import { driverPhoto, teamLogo, teamCar } from '../utils/f1Images.js';
+
+// Adds the headshot and team logo links to a driver row.
+function withImages(driver, season) {
+    return {
+        ...driver,
+        photo: driverPhoto(driver.name, driver.team, season),
+        logo: teamLogo(driver.team, season),
+    };
+}
 
 export async function showDrivers(req, res) {
     const { season } = req.params;
@@ -13,7 +23,7 @@ export async function showDrivers(req, res) {
         season,
         team,
         teams: await getTeamsBySeason(season),
-        drivers: await getDriversBySeason(season, team),
+        drivers: (await getDriversBySeason(season, team)).map((d) => withImages(d, season)),
     });
 }
 
@@ -36,7 +46,7 @@ export async function showDriver(req, res, next) {
         title: `${stats.name} - ${season}`,
         season: Number(season),
         seasons,
-        stats,
+        stats: withImages(stats, season),
         results: await getDriverResults(season, slug),
     });
 }
@@ -49,7 +59,13 @@ export async function showTeams(req, res, next) {
         return next(notFound('Season not found'));
     }
 
-    res.render('season-teams', { title: `Teams for ${season}`, season, teams});
+    const teamsWithImages = teams.map((t) => ({
+        ...t,
+        car: teamCar(t.name, season),
+        logo: teamLogo(t.name, season),
+    }));
+
+    res.render('season-teams', { title: `Teams for ${season}`, season, teams: teamsWithImages });
 
 }
 

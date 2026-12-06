@@ -161,3 +161,73 @@
 .comment-actions { display: flex; gap: 10px; margin-top: 12px; }
 .comment-actions form { margin: 0; }
 
+
+/* =========================================
+   F1 images: cars, driver headshots, team logos
+   (white logos, so they always sit on a dark badge)
+   ========================================= */
+.team-logo {
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    object-fit: contain;
+    background: var(--ink);
+    border-radius: var(--radius);
+}
+
+.driver-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.driver-photo {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: top;
+    margin: 8px 0;
+    background: var(--card-muted);
+    border-radius: var(--radius);
+}
+
+.team-car {
+    width: 100%;
+    height: auto;
+    margin: 8px 0;
+}
+
+.hero-car {
+    margin: 32px 0 0;
+    max-width: 720px;
+}
+.hero-car img:first-child { width: 100%; height: auto; }
+.hero-car figcaption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-weight: 600;
+    color: var(--muted-on-dark);
+}
+
+.driver-hero-inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+.driver-hero-photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 50%;
+    background: var(--ink-2);
+    flex-shrink: 0;
+}
+.driver-hero .driver-team {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.driver-hero .team-logo { background: transparent; padding: 0; }
