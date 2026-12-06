@@ -3,18 +3,46 @@
 <main>
     <section class="content">
         <div class="container content-inner">
-            <h1 class="section-title">News</h1>
+            <h1 class="section-title">News &amp; Rumors</h1>
+            <p class="section-subtitle">Confirmed news and the latest paddock rumors for this season and next.</p>
+
+            <%
+              // Builds a filter link that keeps the other filter as it is.
+              const filterLink = (s, c) => {
+                  const params = [];
+                  if (s) params.push('season=' + s);
+                  if (c) params.push('category=' + c);
+                  return '/news' + (params.length ? '?' + params.join('&') : '');
+              };
+            %>
+            <nav class="news-filters" aria-label="Filter news">
+                <div class="filter-group">
+                    <a href="<%= filterLink(null, category) %>" class="pill <%= !season ? 'active' : '' %>">All seasons</a>
+                    <% seasons.forEach((s) => { %>
+                        <a href="<%= filterLink(s, category) %>" class="pill <%= s === season ? 'active' : '' %>"><%= s %></a>
+                    <% }) %>
+                </div>
+                <div class="filter-group">
+                    <a href="<%= filterLink(season, null) %>" class="pill <%= !category ? 'active' : '' %>">Everything</a>
+                    <a href="<%= filterLink(season, 'news') %>" class="pill <%= category === 'news' ? 'active' : '' %>">News</a>
+                    <a href="<%= filterLink(season, 'rumor') %>" class="pill <%= category === 'rumor' ? 'active' : '' %>">Rumors</a>
+                </div>
+            </nav>
 
             <% if (isStaff) { %>
                 <p><a href="/news/new" class="btn btn-red btn-sm">New article</a></p>
             <% } %>
 
             <% if (articles.length === 0) { %>
-                <p>No articles yet.</p>
+                <p>No articles match these filters.</p>
             <% } else { %>
                 <div class="news-grid">
                     <% articles.forEach((article) => { %>
                         <article class="news-article">
+                            <p class="news-tags">
+                                <span class="tag tag-<%= article.category %>"><%= article.category === 'rumor' ? 'Rumor' : 'News' %></span>
+                                <% if (article.season) { %><span class="tag"><%= article.season %></span><% } %>
+                            </p>
                             <h2 class="news-title"><%= article.title %></h2>
                             <p class="news-summary"><%= article.summary %></p>
                             <a href="/news/<%= article.slug %>" class="btn btn-link">Read More</a>

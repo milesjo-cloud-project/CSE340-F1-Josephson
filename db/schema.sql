@@ -90,7 +90,11 @@ CREATE TABLE articles (
     slug VARCHAR(200) NOT NULL UNIQUE,
     body TEXT NOT NULL,
     author_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
-    published_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    published_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    category VARCHAR(10) NOT NULL DEFAULT 'news'
+        CHECK (category IN ('news', 'rumor')),
+    season SMALLINT,
+    source_url VARCHAR(500)
 );
 
 CREATE TABLE comments (

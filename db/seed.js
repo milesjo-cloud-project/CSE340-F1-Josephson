@@ -5,7 +5,7 @@ import pool from '../src/models/db.js';
 import { slugify } from '../src/utils/helpers.js';
 import bcrypt from 'bcrypt';
 import { createUser } from '../src/models/users.js';
-import { createArticle } from '../src/models/articles.js';
+import { articles } from './articles.js';
 
 function readCsv(fileName) {
     const text = fs.readFileSync(path.join(process.cwd(), 'data', fileName), 'utf8');
@@ -145,21 +145,11 @@ for (const user of testUsers) {
 }
 console.log(`Users: ${testUsers.length}`);
 
-const articles = [
-    {
-        title: 'Season preview',
-        slug: 'season-preview',
-        body: 'Everything you need to know before lights out.\n\nThis is a second paragraph to check that paragraphs display correctly.',
-    },
-    {
-        title: 'New rules explained',
-        slug: 'new-rules-explained',
-        body: 'What changes for the cars this year.\n\nA second paragraph about the new rules.',
-    },
-];
-
 for (const a of articles) {
-    await createArticle(a.title, a.slug, a.body, userIds.editor);
+    await pool.query(`
+        INSERT INTO articles (title, slug, body, author_id, published_at, category, season, source_url)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+        [a.title, a.slug, a.body, userIds.editor, a.published_at, a.category, a.season, a.source_url]);
 }
 console.log(`Articles: ${articles.length}`);
 

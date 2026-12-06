@@ -1,12 +1,23 @@
 import { validationResult } from 'express-validator';
-import { getArticles, getArticleBySlug, getArticleById, createArticle, updateArticle, deleteArticle } from '../models/articles.js';
+import { getArticles, getArticleSeasons, getArticleBySlug, getArticleById, createArticle, updateArticle, deleteArticle } from '../models/articles.js';
 import { notFound } from '../middleware/errors.js';
 import { slugify, parseId, summarize } from '../utils/helpers.js';
 
+// Filters come from the link the user clicked, e.g. /news?season=2027&category=rumor
 export async function showNews(req, res, next) {
+    const season = /^\d{4}$/.test(req.query.season) ? Number(req.query.season) : null;
+    const category = ['news', 'rumor'].includes(req.query.category) ? req.query.category : null;
+
     try {
-        const articles = (await getArticles()).map((a) => ({ ...a, summary: summarize(a.body) }));
-        res.render('news', { title: 'News', articles });
+        const articles = (await getArticles(null, { season, category }))
+            .map((a) => ({ ...a, summary: summarize(a.body) }));
+        res.render('news', {
+            title: 'News & Rumors',
+            articles,
+            seasons: await getArticleSeasons(),
+            season,
+            category,
+        });
     } catch (err) {
         next(err);
     }
@@ -24,19 +35,28 @@ export async function showArticle(req, res, next) {
     }
 }
 
+// The type, season and source fields of the article form, ready for the database.
+function articleExtras({ category, season, source_url }) {
+    return {
+        category,
+        season: season ? Number(season) : null,
+        sourceUrl: source_url || null,
+    };
+}
+
 export function showNewArticle(req, res) {
     res.render('article-form', {
         title: 'New Article',
         action: '/news/new',
         button: 'Publish',
         errors: [],
-        values: {},
+        values: { category: 'news', season: new Date().getFullYear() },
     });
 }
 
 export async function handleCreateArticle(req, res, next) {
-    const { title, body } = req.body;
-    const values = { title, body };
+    const { title, body, category, season, source_url } = req.body;
+    const values = { title, body, category, season, source_url };
     const renderForm = (errors) => res.status(400).render('article-form', {
         title: 'New Article',
         action: '/news/new',
@@ -56,7 +76,7 @@ export async function handleCreateArticle(req, res, next) {
     }
 
     try {
-        const article = await createArticle(title, slug, body, req.session.user.id);
+        const article = await createArticle(title, slug, body, req.session.user.id, articleExtras(values));
         res.redirect(`/news/${article.slug}`);
     } catch (err) {
         if (err.code === '23505') {
@@ -91,8 +111,8 @@ export async function handleUpdateArticle(req, res, next) {
         return next(notFound('Article not found'));
     }
 
-    const { title, body } = req.body;
-    const values = { title, body };
+    const { title, body, category, season, source_url } = req.body;
+    const values = { title, body, category, season, source_url };
     const renderForm = (errors) => res.status(400).render('article-form', {
         title: 'Edit Article',
         action: `/news/${id}/edit`,
@@ -112,7 +132,7 @@ export async function handleUpdateArticle(req, res, next) {
     }
 
     try {
-        const article = await updateArticle(id, title, slug, body);
+        const article = await updateArticle(id, title, slug, body, articleExtras(values));
         if (!article) {
             return next(notFound('Article not found'));
         }

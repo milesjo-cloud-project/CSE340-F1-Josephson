@@ -231,3 +231,43 @@
     gap: 8px;
 }
 .driver-hero .team-logo { background: transparent; padding: 0; }
+
+/* =========================================
+   News & Rumors: filters and tags
+   ========================================= */
+.news-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin: 20px 0 24px;
+}
+.news-filters .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+/* The pills are styled for dark backgrounds; these sit on the light page. */
+.news-filters .pill { border-color: var(--line); color: var(--text); }
+.news-filters .pill:hover { border-color: var(--text); }
+.news-filters .pill.active { color: #fff; border-color: var(--red); }
+
+.news-tags { display: flex; gap: 6px; margin: 0; }
+.tag {
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--card-muted);
+    border-radius: var(--radius);
+}
+.tag-news { background: var(--ink); color: var(--text-on-dark); }
+.tag-rumor { background: #f2c94c; color: var(--ink); }
+
+.rumor-note {
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    background: #fdf3d4;
+    border-left: 4px solid #f2c94c;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+}
+
+.article-source { font-size: 0.9rem; color: var(--text-muted); }
+.article-source a { color: var(--red); text-decoration: underline; }

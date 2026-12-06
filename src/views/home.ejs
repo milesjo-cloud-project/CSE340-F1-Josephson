@@ -26,12 +26,17 @@
                 <div class="news-grid">
                     <% news.forEach(function(article) { %>
                         <article class="news-article">
+                            <p class="news-tags">
+                                <span class="tag tag-<%= article.category %>"><%= article.category === 'rumor' ? 'Rumor' : 'News' %></span>
+                                <% if (article.season) { %><span class="tag"><%= article.season %></span><% } %>
+                            </p>
                             <h3 class="news-title"><%= article.title %></h3>
                             <p class="news-summary"><%= article.summary %></p>
                             <a href="<%= article.url %>" class="btn btn-link">Read More</a>
                         </article>
                     <% }); %>
                 </div>
+                <p><a href="/news" class="btn btn-link">All news &amp; rumors &rarr;</a></p>
             </div>
         </section>
 

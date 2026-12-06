@@ -17,6 +17,20 @@
         <input type="text" id="title" name="title" value="<%= values.title || '' %>"
             required maxlength="200">
 
+        <label for="category">Type</label>
+        <select id="category" name="category">
+            <option value="news" <%= values.category !== 'rumor' ? 'selected' : '' %>>News (confirmed)</option>
+            <option value="rumor" <%= values.category === 'rumor' ? 'selected' : '' %>>Rumor (reported, not official)</option>
+        </select>
+
+        <label for="season">Season it's about</label>
+        <input type="number" id="season" name="season" value="<%= values.season || '' %>" min="1950" max="2100">
+
+        <label for="source_url">Source link</label>
+        <input type="url" id="source_url" name="source_url" value="<%= values.source_url || '' %>" maxlength="500"
+            placeholder="https://...">
+        <p class="form-hint">Where the story comes from. Rumors should always have one.</p>
+
         <label for="body">Body</label>
         <textarea id="body" name="body" rows="14" required><%= values.body || '' %></textarea>
         <p class="form-hint">Leave a blank line between paragraphs.</p>

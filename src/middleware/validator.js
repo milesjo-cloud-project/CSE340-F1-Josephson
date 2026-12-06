@@ -33,6 +33,17 @@ export const articleRules = [
         .trim()
         .notEmpty().withMessage('Body is required.')
         .isLength({ max: 20000 }).withMessage('Body must be 20,000 characters or less.'),
+    body('category')
+        .isIn(['news', 'rumor']).withMessage('Type must be News or Rumor.'),
+    body('season')
+        .optional({ values: 'falsy' })
+        .isInt({ min: 1950, max: 2100 }).withMessage('Season must be a year like 2027.'),
+    body('source_url')
+        .trim()
+        .optional({ values: 'falsy' })
+        .isURL({ protocols: ['http', 'https'], require_protocol: true })
+        .withMessage('Source must be a full link starting with http:// or https://.')
+        .isLength({ max: 500 }).withMessage('Source link must be 500 characters or less.'),
 ];
 
 export const commentRules = [

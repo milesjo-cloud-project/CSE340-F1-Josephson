@@ -9,6 +9,8 @@ export async function showHome(req, res) {
         title: a.title,
         summary: summarize(a.body),
         url: `/news/${a.slug}`,
+        category: a.category,
+        season: a.season,
     }));
 
     const season = (await getSeasons())[0];

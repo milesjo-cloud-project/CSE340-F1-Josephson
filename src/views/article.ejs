@@ -7,13 +7,27 @@
                 <%= article.published_at.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %>
                 · By <%= article.author || 'Unknown author' %>
             </p>
+            <p class="news-tags">
+                <span class="tag tag-<%= article.category %>"><%= article.category === 'rumor' ? 'Rumor' : 'News' %></span>
+                <% if (article.season) { %><span class="tag"><%= article.season %> season</span><% } %>
+            </p>
             <h1 class="section-title"><%= article.title %></h1>
+
+            <% if (article.category === 'rumor') { %>
+                <p class="rumor-note">This is a rumor: it has been reported but not officially confirmed.</p>
+            <% } %>
 
             <div class="article-body">
                 <% article.body.split(/\n\s*\n/).forEach((paragraph) => { %>
                     <p><%= paragraph %></p>
                 <% }) %>
             </div>
+
+            <% if (article.source_url) { %>
+                <p class="article-source">
+                    Source: <a href="<%= article.source_url %>" target="_blank" rel="noopener noreferrer"><%= new URL(article.source_url).hostname.replace(/^www\./, '') %></a>
+                </p>
+            <% } %>
 
             <% if (isStaff) { %>
                 <div class="article-actions">
