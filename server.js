@@ -45,7 +45,7 @@ app.use(session({
 
 // CSRF protection: every POST form must send the session's token as a hidden _csrf field.
 const { generateToken, csrfSynchronisedProtection } = csrfSync({
-    getTokenFromRequest: (req) => req.body._csrf,
+    getTokenFromRequest: (req) => req.body?._csrf,
 });
 
 app.use((req, res, next) => {
