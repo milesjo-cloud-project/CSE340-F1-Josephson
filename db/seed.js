@@ -7,6 +7,12 @@ import bcrypt from 'bcrypt';
 import { createUser } from '../src/models/users.js';
 import { articles } from './articles.js';
 
+// Checked first, so a missing value stops the script before any table is dropped.
+const seedPassword = process.env.SEED_PASSWORD;
+if (!seedPassword) {
+    throw new Error('Set SEED_PASSWORD in .env before seeding.');
+}
+
 function readCsv(fileName) {
     const text = fs.readFileSync(path.join(process.cwd(), 'data', fileName), 'utf8');
     return parse(text, { columns: true, skip_empty_lines: true, trim: true});
@@ -139,7 +145,7 @@ const testUsers = [
 
 const userIds = {};
 for (const user of testUsers) {
-    const passwordHash = await bcrypt.hash('P@$$w0rd!', 10);
+    const passwordHash = await bcrypt.hash(seedPassword, 10);
     const created = await createUser(user.name, user.email, passwordHash, user.role);
     userIds[user.role] = created.id;
 }

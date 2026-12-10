@@ -104,7 +104,7 @@ erDiagram
 
 ## Run it locally
 1. `npm install`
-2. Create a `.env` file with `DATABASE_URL`, `SESSION_SECRET` and `NODE_ENV=development`
+2. Create a `.env` file with `DATABASE_URL`, `SESSION_SECRET`, `SEED_PASSWORD` (the test account password) and `NODE_ENV=development`
 3. `npm run seed` creates the tables from `db/schema.sql` and loads the data and test accounts (it drops existing tables first)
 4. `npm run dev`, then open http://localhost:3000
 

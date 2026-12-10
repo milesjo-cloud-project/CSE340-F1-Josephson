@@ -8,31 +8,23 @@ export async function showNews(req, res, next) {
     const season = /^\d{4}$/.test(req.query.season) ? Number(req.query.season) : null;
     const category = ['news', 'rumor'].includes(req.query.category) ? req.query.category : null;
 
-    try {
-        const articles = (await getArticles(null, { season, category }))
-            .map((a) => ({ ...a, summary: summarize(a.body) }));
-        res.render('news', {
-            title: 'News & Rumors',
-            articles,
-            seasons: await getArticleSeasons(),
-            season,
-            category,
-        });
-    } catch (err) {
-        next(err);
-    }
+    const articles = (await getArticles(null, { season, category }))
+        .map((a) => ({ ...a, summary: summarize(a.body) }));
+    res.render('news', {
+        title: 'News & Rumors',
+        articles,
+        seasons: await getArticleSeasons(),
+        season,
+        category,
+    });
 }
 
 export async function showArticle(req, res, next) {
-    try {
-        const article = await getArticleBySlug(req.params.slug);
-        if (!article) {
-            return next(notFound('Article not found'));
-        }
-        res.render('article', { title: article.title, article });
-    } catch (err) {
-        next(err);
+    const article = await getArticleBySlug(req.params.slug);
+    if (!article) {
+        return next(notFound('Article not found'));
     }
+    res.render('article', { title: article.title, article });
 }
 
 // The type, season and source fields of the article form, ready for the database.
@@ -82,27 +74,23 @@ export async function handleCreateArticle(req, res, next) {
         if (err.code === '23505') {
             return renderForm(['An article with that title already exists.']);
         }
-        next(err);
+        throw err;
     }
 }
 
 export async function showEditArticle(req, res, next) {
     const id = parseId(req.params.id);
-    try {
-        const article = id && await getArticleById(id);
-        if (!article) {
-            return next(notFound('Article not found'));
-        }
-        res.render('article-form', {
-            title: 'Edit Article',
-            action: `/news/${id}/edit`,
-            button: 'Save',
-            errors: [],
-            values: article,
-        });
-    } catch (err) {
-        next(err);
+    const article = id && await getArticleById(id);
+    if (!article) {
+        return next(notFound('Article not found'));
     }
+    res.render('article-form', {
+        title: 'Edit Article',
+        action: `/news/${id}/edit`,
+        button: 'Save',
+        errors: [],
+        values: article,
+    });
 }
 
 export async function handleUpdateArticle(req, res, next) {
@@ -141,19 +129,15 @@ export async function handleUpdateArticle(req, res, next) {
         if (err.code === '23505') {
             return renderForm(['An article with that title already exists.']);
         }
-        next(err);
+        throw err;
     }
 }
 
 export async function handleDeleteArticle(req, res, next) {
     const id = parseId(req.params.id);
-    try {
-        const deleted = id && await deleteArticle(id);
-        if (!deleted) {
-            return next(notFound('Article not found'));
-        }
-        res.redirect('/news');
-    } catch (err) {
-        next(err);
+    const deleted = id && await deleteArticle(id);
+    if (!deleted) {
+        return next(notFound('Article not found'));
     }
+    res.redirect('/news');
 }

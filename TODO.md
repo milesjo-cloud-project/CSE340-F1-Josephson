@@ -32,7 +32,7 @@ Render Web Service + Postgres are already connected (every push to `main` redepl
 - [x] Project description: what the site does and who it's for
 - [x] ERD image exported from pgAdmin (`docs/erd.png`, shown in README.md)
 - [x] User roles and what each can do
-- [x] Test account emails: `admin@f1fans.test`, `editor@f1fans.test`, `fan@f1fans.test` (do NOT put the password in the README; all use `P@$$w0rd!`)
+- [x] Test account emails: `admin@f1fans.test`, `editor@f1fans.test`, `fan@f1fans.test` (do NOT put the password in the README)
 - [x] CASCADE vs SET NULL: CASCADE when the child is meaningless without its parent (results, comments, questions, history → their race/user/question); SET NULL when it should survive (`articles.author_id`, `question_history.changed_by`, `races.circuit_id`, `team_id`)
 - [x] Known limitations (e.g. drivers who switched teams mid-season show a combined team like `Red Bull / Racing Bulls`; race status comes from the CSV, so it can be out of date; editing an article's title or a driver's name changes its slug, so old links to it return 404; a role change only takes effect at the user's next login, because the role is stored in the session)
 - [x] Submit the GitHub URL and the live Render URL

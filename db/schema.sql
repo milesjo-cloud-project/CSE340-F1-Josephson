@@ -119,7 +119,7 @@ CREATE TABLE questions (
 
 CREATE TABLE question_history (
     id SERIAL PRIMARY KEY,
-    question_iD INTEGER NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
+    question_id INTEGER NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
     status VARCHAR(20) NOT NULL
             CHECK (status IN ('submitted', 'in_review', 'answered', 'closed')),
     note    TEXT,
