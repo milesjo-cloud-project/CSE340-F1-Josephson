@@ -30,6 +30,13 @@ export async function handleRegister(req, res, next) {
             res.redirect('/');
         });
     } catch (err) {
+        if (err.code === '23505') {
+            return res.status(400).render('register', {
+                title: 'Register',
+                errors: ['Email already registered.'],
+                values
+            });
+        }
         next(err);
     }
 }
