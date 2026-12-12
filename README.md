@@ -114,6 +114,24 @@ erDiagram
 - Editing an article's title or a driver's name changes its URL slug, so old links to it return 404.
 - A role change only takes effect at the user's next login, because the role is stored in the session.
 
+## AI usage
+I used Claude (Anthropic's AI assistant) while working on this project. I wrote the code myself and used Claude for code review and small fixes. After feedback from my instructor, I scaled my AI use down to that minimum.
+
+**What I did myself**
+- Built the first version of the site without the final project rubric, so it didn't match the requirements. I then spent 10+ hours rebuilding it from the ground up to follow the rubric, writing the code myself.
+- Designed the database, the roles (visitor, fan, editor, admin) and the fan-question workflow
+- Deployed to Render and tested the site with the test accounts
+
+**Where Claude helped**
+- Code review and small fixes to code I had written.
+- Committing and pushing code to GitHub for me, so I could stay focused on building the project. Because of this, many commits appear under Claude's name or carry a "Co-Authored-By: Claude" line, even where the code was mine.
+- Checking my progress against the project requirements and rubric
+- Re-exporting the ERD after the `articles` table changed
+- Video prep: capturing screenshots of the live site and drafting script outlines, which I edited and recorded myself
+
+**Proof of usage**
+The chat history is available on request.
+
 ## Glossary
 - **Role:** the type of account someone has (fan, editor or admin). It decides which pages and buttons they get.
 - **Logged in / session:** the site remembers who you are after you sign in, for up to 2 hours, so you don't have to sign in on every page.
